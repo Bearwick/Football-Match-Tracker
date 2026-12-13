@@ -12,6 +12,7 @@ const $ = (selector) => document.querySelector(selector);
 let saved = [];
 let results = [];
 let activeRequest = 0;
+let requestedSearch = null;
 let currentMatch = null;
 
 function escapeHtml(value) {
@@ -150,15 +151,14 @@ for (let year = currentSeason; year >= 1900; year--) {
   seasonSelect.add(new Option(`${year} / ${year + 1}`, `${year}-${year + 1}`));
 }
 
-$("#search-form").addEventListener("submit", async (event) => {
-  event.preventDefault();
+async function findMatches() {
   const request = ++activeRequest;
   results = [];
-  $("#filter").value = "";
-  $("#results-message").textContent = "Loading matches…";
-  renderResults();
   const league = $("#competition").value;
   const season = seasonSelect.value;
+  requestedSearch = `${league}:${season}`;
+  $("#results-message").textContent = "Loading matches…";
+  renderResults();
   const year = Number(season.slice(0, 4));
   const url = new URL(`${API}/${league}/scoreboard`);
   url.searchParams.set("dates", `${year}0701-${year + 1}0630`);
@@ -180,9 +180,30 @@ $("#search-form").addEventListener("submit", async (event) => {
     $("#results-message").textContent = "We couldn't load matches. Check your connection and try again; the data provider may be unavailable.";
   }
   renderResults();
+}
+
+$("#search-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  findMatches();
 });
 
-$("#filter").addEventListener("input", renderResults);
+$("#filter").addEventListener("input", () => {
+  const search = `${$("#competition").value}:${seasonSelect.value}`;
+  if ($("#filter").value.trim() && requestedSearch !== search) findMatches();
+  else renderResults();
+});
+for (const select of [$("#competition"), seasonSelect]) {
+  select.addEventListener("change", () => {
+    activeRequest++;
+    requestedSearch = null;
+    results = [];
+    if ($("#filter").value.trim()) findMatches();
+    else {
+      $("#results-message").textContent = "Enter a team or select Find matches to load fixtures.";
+      renderResults();
+    }
+  });
+}
 document.addEventListener("click", (event) => {
   const button = event.target.closest("[data-details], [data-toggle]");
   if (!button) return;
