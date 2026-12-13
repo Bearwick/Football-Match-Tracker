@@ -55,7 +55,7 @@
     <section class="section find-section" id="find">
       <div class="section-heading">
         <div><p class="eyebrow">02 / ADD TO YOUR STORY</p><h2>Find your<br><em>next memory.</em></h2></div>
-        <p>Pick a competition and season, then find the match you remember. We'll take it from there.</p>
+        <p>Pick a competition and season, then enter a team or browse all matches.</p>
       </div>
       <form id="search-form" class="search-panel">
         <label>COMPETITION
@@ -69,13 +69,15 @@
         <label>SEASON
           <select id="season"></select>
         </label>
+        <label>TEAM
+          <input id="filter" type="search" placeholder="Search teams..." autocomplete="off">
+        </label>
         <button class="primary-button" type="submit">Find matches <span>↗</span></button>
       </form>
       <div class="results-heading">
         <div><p class="eyebrow">THE FIXTURES</p><h3>Match results <span id="results-count"></span></h3></div>
-        <label class="filter-label" for="filter">FILTER BY TEAM <input id="filter" type="search" placeholder="Search teams..." autocomplete="off"></label>
       </div>
-      <p id="results-message" class="results-message" role="status" aria-live="polite">Choose a competition and season to find your match.</p>
+      <p id="results-message" class="results-message" role="status" aria-live="polite">Enter a team or select Find matches to load fixtures.</p>
       <div id="results" class="match-list"></div>
       <p class="api-credit">Match data provided by <a href="https://www.espn.com/" target="_blank" rel="noopener noreferrer">ESPN ↗</a>. Availability varies by competition and season.</p>
     </section>
